@@ -20,12 +20,29 @@ struct ContentView: View {
     @State private var selectedDuration: Int = 1
     
     let durations = [1, 2, 5, 10, 15, 30, 45, 60]
-
+    
     var body: some View {
         NavigationView {
             Form {
                 // SECTION 1: THE INPUTS (The "Light Switches")
-                Section(header: Text("Configuration")) {
+                
+                Section(header:
+                            HStack {
+                    Text(manager.isRunning ? "TEST RUNNING" : "CONFIGURATION")
+                    
+                    Spacer()
+                    
+                    // INLINE WARNING: Smaller, Red, and right-aligned
+                    if urlInput.lowercased().hasPrefix("http://") {
+                        Text("⚠ Insecure Protocol")
+                            .font(.system(size: 10))
+                            .bold()
+                            .foregroundColor(.red)
+                            .textCase(.none)
+                    }
+                }
+                )  {
+                    
                     HStack {
                         Image(systemName: "globe")
                         TextField("Source Data URL", text: $urlInput)
@@ -46,35 +63,37 @@ struct ContentView: View {
                         }
                     }
                     
-                    .disabled(manager.isRunning) // This locks the entire section
-                    .opacity(manager.isRunning ? 0.6 : 1.0) // Visual cue that it's locked
+                    
                     
                     .navigationBarTitleDisplayMode(.inline)
-                                .toolbar {
-                                    ToolbarItem(placement: .principal) {
-                                        VStack(spacing: 2) {
-                                            // 2. Controlled title size to prevent cutoff
-                                            Text("Scorpio's Net Test")
-                                                .font(.system(size: 18, weight: .bold, design: .monospaced))
-                                                .foregroundColor(.primary)
-                                            
-                                            // 3. Your new sub-header
-                                            Text("NETWORK SPEED TEST UTILITY")
-                                                .font(.system(size: 10, weight: .semibold))
-                                                .foregroundColor(.orange)
-                                                .tracking(2)
-                                            
-                                            // sub sub header
-                                            Text("By GLOBEX Industries")
-                                                .font(.system(size: 8, weight: .semibold))
-                                                .foregroundColor(.orange)
-                                                .tracking(2)
-                                        }
-                                    }
-                                }
+                    .toolbar {
+                        ToolbarItem(placement: .principal) {
+                            VStack(spacing: 2) {
+                                // 2. Controlled title size to prevent cutoff
+                                Text("Scorpio's Net Test")
+                                    .font(.system(size: 18, weight: .bold, design: .monospaced))
+                                    .foregroundColor(.primary)
+                                
+                                // 3. Your new sub-header
+                                Text("NETWORK SPEED TEST UTILITY")
+                                    .font(.system(size: 10, weight: .semibold))
+                                    .foregroundColor(.orange)
+                                    .tracking(2)
+                                
+                                // sub sub header
+                                Text("By GLOBEX Industries")
+                                    .font(.system(size: 8, weight: .semibold))
+                                    .foregroundColor(.orange)
+                                    .tracking(2)
+                            }
+                        }
+                    }
                     
                 }
-
+                
+                .disabled(manager.isRunning) // This locks the entire section
+                .opacity(manager.isRunning ? 0.6 : 1.0) // Visual cue that it's locked
+                
                 // SECTION 2: THE DASHBOARD (The "Gauges")
                 Section(header: Text("Metrics")) {
                     HStack {
@@ -96,7 +115,7 @@ struct ContentView: View {
                             .monospacedDigit().bold()
                     }
                 }
-
+                
                 // SECTION 3: THE BIG RED BUTTON
                 Section {
                     Button(action: {
@@ -119,18 +138,18 @@ struct ContentView: View {
                 
                 
                 // NEW LOGO SECTION
-                                Section {
-                                    HStack {
-                                        Spacer()
-                                        Image("globex") // Ensure your PNG is named "globex" in Assets.xcassets
-                                            .resizable()
-                                            .scaledToFit()
-                                            .frame(height: 100) // Adjust height as needed
-                                            .opacity(0.8) // Subtle sysadmin vibe
-                                        Spacer()
-                                    }
-                                }
-                                .listRowBackground(Color.clear) // Keeps the background clean
+                Section {
+                    HStack {
+                        Spacer()
+                        Image("globex") // Ensure your PNG is named "globex" in Assets.xcassets
+                            .resizable()
+                            .scaledToFit()
+                            .frame(height: 100) // Adjust height as needed
+                            .opacity(0.8) // Subtle sysadmin vibe
+                        Spacer()
+                    }
+                }
+                .listRowBackground(Color.clear) // Keeps the background clean
             }
             .navigationTitle("Scorpio's Speed Test")
         }
