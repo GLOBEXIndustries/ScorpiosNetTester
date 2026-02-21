@@ -7,7 +7,7 @@ class FlamethrowerManager: NSObject, URLSessionDataDelegate, ObservableObject {
     static let shared = FlamethrowerManager()
 
     // New setting toggle (Default to true for safety)
-    @Published var batteryProtectionEnabled = true
+    @Published var batteryProtectionEnabled: Bool = true // Set a hardcoded default
     
     
     @Published var isRunning = false
@@ -24,8 +24,6 @@ class FlamethrowerManager: NSObject, URLSessionDataDelegate, ObservableObject {
     override init() {
         super.init()
         
-        UIDevice.current.isBatteryMonitoringEnabled = true // Required to read percentage
-        
         let config = URLSessionConfiguration.default
         
         config.timeoutIntervalForRequest = 30 // Give it some breathing room
@@ -37,6 +35,10 @@ class FlamethrowerManager: NSObject, URLSessionDataDelegate, ObservableObject {
         config.requestCachePolicy = .reloadIgnoringLocalCacheData
         
         self.session = URLSession(configuration: config, delegate: self, delegateQueue: .main)
+    }
+    
+    func setupHardwareMonitoring() {
+        UIDevice.current.isBatteryMonitoringEnabled = true // Required to read percentage
     }
 
 
@@ -104,34 +106,7 @@ class FlamethrowerManager: NSObject, URLSessionDataDelegate, ObservableObject {
         }
     }
 
-    // MARK: - Helper Methods
-    
-    
-    /*
-    
-    private func startTelemetryTimer() {
-        timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
-            guard let self = self else { return }
-            
-            // Calculate Mbps
-            self.currentThroughputMbps = Double(self.bytesReceivedThisSecond * 8) / 1_000_000.0
-            self.bytesReceivedThisSecond = 0
-            
-            // Update Countdown
-            if let end = self.endTime {
-                let remaining = end.timeIntervalSinceNow
-                if remaining > 0 {
-                    let mins = Int(remaining) / 60
-                    let secs = Int(remaining) % 60
-                    self.timeRemaining = String(format: "%02d:%02d", mins, secs)
-                } else {
-                    self.extinguish()
-                }
-            }
-        }
-    }
-     */
-    
+
     
     private func startTelemetryTimer() {
         // 1. Change interval to 2.5 seconds

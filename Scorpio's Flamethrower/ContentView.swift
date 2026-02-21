@@ -5,10 +5,6 @@
 //  Created by Ian McHale on 2/20/26.
 //
 
-
-
-
-
 import SwiftUI
 
 struct ContentView: View {
@@ -21,16 +17,10 @@ struct ContentView: View {
     
     let durations = [1, 2, 5, 10, 15, 30, 45, 60]
     
-    
- 
-    
-    
-    
     var body: some View {
         NavigationView {
             Form {
                 // SECTION 1: THE INPUTS (The "Light Switches")
-                
                 Section(header:
                             HStack {
                     Text(manager.isRunning ? "TEST RUNNING" : "CONFIGURATION")
@@ -46,10 +36,11 @@ struct ContentView: View {
                             .textCase(.none)
                     }
                 }
-                )  {
-                    
+                ) {
                     HStack {
                         Image(systemName: "globe")
+                            .foregroundColor(urlInput.lowercased().hasPrefix("http://") ? .red : .blue)
+                        
                         TextField("Source Data URL", text: $urlInput)
                             .keyboardType(.URL)
                             .autocapitalization(.none)
@@ -67,35 +58,7 @@ struct ContentView: View {
                             }
                         }
                     }
-                    
-                    
-                    
-                    .navigationBarTitleDisplayMode(.inline)
-                    .toolbar {
-                        ToolbarItem(placement: .principal) {
-                            VStack(spacing: 2) {
-                                // 2. Controlled title size to prevent cutoff
-                                Text("Scorpio's Net Test")
-                                    .font(.system(size: 18, weight: .bold, design: .monospaced))
-                                    .foregroundColor(.primary)
-                                
-                                // 3. Your new sub-header
-                                Text("NETWORK SPEED TEST UTILITY")
-                                    .font(.system(size: 10, weight: .semibold))
-                                    .foregroundColor(.orange)
-                                    .tracking(2)
-                                
-                                // sub sub header
-                                Text("By GLOBEX Industries")
-                                    .font(.system(size: 8, weight: .semibold))
-                                    .foregroundColor(.orange)
-                                    .tracking(2)
-                            }
-                        }
-                    }
-                    
                 }
-                
                 .disabled(manager.isRunning) // This locks the entire section
                 .opacity(manager.isRunning ? 0.6 : 1.0) // Visual cue that it's locked
                 
@@ -127,6 +90,8 @@ struct ContentView: View {
                         if manager.isRunning {
                             manager.extinguish()
                         } else if let url = URL(string: urlInput) {
+                            // Dismiss keyboard
+                            UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
                             manager.ignite(url: url, durationMinutes: selectedDuration)
                         }
                     }) {
@@ -141,7 +106,6 @@ struct ContentView: View {
                     .listRowBackground(Color.clear) // Makes the button stand out
                 }
                 
-                
                 // NEW LOGO SECTION
                 Section {
                     HStack {
@@ -155,56 +119,44 @@ struct ContentView: View {
                     }
                 }
                 .listRowBackground(Color.clear) // Keeps the background clean
+            }
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                // Main Header Labels (Principal)
+                ToolbarItem(placement: .principal) {
+                    VStack(spacing: 0) {
+                        Text("Scorpio's Net Test")
+                            .font(.system(size: 16, weight: .bold, design: .monospaced))
+                        Text("By GLOBEX Industries")
+                            .font(.system(size: 8))
+                            .foregroundColor(.orange)
+                    }
+                }
                 
+                // The Gear Icon for Settings (Trailing)
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    NavigationLink(destination: SettingsView()) {
+                        Image(systemName: "gearshape.fill")
+                            .foregroundColor(.orange)
+                    }
+                }
+            }
+        }
+        
+        .onAppear {
+            manager.setupHardwareMonitoring()
             
-                
-                
-                
-                // .navigationTitle("Scorpio's Speed Test")
-                
-                
-                
-                            .navigationBarTitleDisplayMode(.inline)
-                            // THE TOOLBAR BLOCK - Attached to the Form
-                            .toolbar {
-                                // Main Header Labels
-                                ToolbarItem(placement: .principal) {
-                                    VStack(spacing: 0) {
-                                        Text("Scorpio's Net Test")
-                                            .font(.system(size: 16, weight: .bold, design: .monospaced))
-                                        Text("By GLOBEX Industries")
-                                            .font(.system(size: 8))
-                                            .foregroundColor(.orange)
-                                    }
-                                }
-                
-                
-            }  
+            // This is like a post-boot script
+            UIDevice.current.isBatteryMonitoringEnabled = true
             
-         
-            
+        }
         
-        
-        
-        
-        
-        
-        
-        
-        
-                        
-                        // The Gear Icon for Settings
-                        ToolbarItem(placement: .navigationBarTrailing)
-                            NavigationLink(destination: SettingsView())
-                                Image(systemName: "gearshape.fill")
-                                    .foregroundColor(.orange)
-                            
-                        
+    }
+}
 
 
 
-
-// THIS MAKES THE UI SHOW UP IN XCODE PREVIEW
+// PREVIEW
 #Preview {
     ContentView()
 }

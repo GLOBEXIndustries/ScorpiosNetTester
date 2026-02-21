@@ -14,14 +14,14 @@ struct IgniteFlamethrowerIntent: AppIntent {
     
     @Parameter(title: "Test URL")
     var url: URL
-
+    
     @Parameter(title: "Duration", default: 15)
     var duration: Int // Users can pass 15, 30, 60, etc.
-
+    
     static var parameterSummary: some ParameterSummary {
         Summary("Run \(\.$url) for \(\.$duration) minutes")
     }
-
+    
     @MainActor
     func perform() async throws -> some IntentResult {
         FlamethrowerManager.shared.ignite(url: url, durationMinutes: duration)
