@@ -1,9 +1,14 @@
 //import Foundation
 import AVFoundation
 import Combine
+import UIKit
 
 class FlamethrowerManager: NSObject, URLSessionDataDelegate, ObservableObject {
     static let shared = FlamethrowerManager()
+
+    // New setting toggle (Default to true for safety)
+    @Published var batteryProtectionEnabled = true
+    
     
     @Published var isRunning = false
     @Published var currentThroughputMbps: Double = 0.0
@@ -19,7 +24,8 @@ class FlamethrowerManager: NSObject, URLSessionDataDelegate, ObservableObject {
     override init() {
         super.init()
         
-        // Switch to .default for the App Store / "Polite" version
+        UIDevice.current.isBatteryMonitoringEnabled = true // Required to read percentage
+        
         let config = URLSessionConfiguration.default
         
         config.timeoutIntervalForRequest = 30 // Give it some breathing room
@@ -32,27 +38,7 @@ class FlamethrowerManager: NSObject, URLSessionDataDelegate, ObservableObject {
         
         self.session = URLSession(configuration: config, delegate: self, delegateQueue: .main)
     }
-    
-    
-    /*
-    override init() {
-        super.init()
-        
 
-        let config = URLSessionConfiguration.background(withIdentifier: "com.scorpio.nettest.bg")
-        
-        // Correct Background Settings
-        config.isDiscretionary = false // Run immediately, don't wait for Wi-Fi/Power
-        config.sessionSendsLaunchEvents = true
-        config.urlCache = nil
-        config.requestCachePolicy = .reloadIgnoringLocalCacheData
-        config.waitsForConnectivity = true
-        
-        // Initialize session with self as delegate
-        self.session = URLSession(configuration: config, delegate: self, delegateQueue: .main)
-    }
- 
- */
 
     func ignite(url: URL, durationMinutes: Int) {
         
@@ -151,6 +137,15 @@ class FlamethrowerManager: NSObject, URLSessionDataDelegate, ObservableObject {
         // 1. Change interval to 2.5 seconds
         timer = Timer.scheduledTimer(withTimeInterval: 2.5, repeats: true) { [weak self] _ in
             guard let self = self else { return }
+            
+            if self.batteryProtectionEnabled {
+                let batteryLevel = UIDevice.current.batteryLevel // Returns 0.0 to 1.0
+                if batteryLevel > 0 && batteryLevel < 0.20 {
+                    print("Battery below 20%. Safety Extinguish triggered.")
+                    self.extinguish()
+                    return
+                }
+            }
             
             // 2. Calculate Mbps based on a 2.5-second window
             // Formula: (Bytes * 8 bits) / (1,000,000 bits per Mb) / 2.5 seconds

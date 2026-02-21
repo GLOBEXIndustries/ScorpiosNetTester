@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Bucket
+   uuid = "C6A54786-663E-4054-BDE1-4A4A9967EE21"
+   type = "1"
+   version = "2.0">
+   <Breakpoints>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "9B434A4F-F686-477B-8E67-96CA05F51237"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "Scorpio&apos;s Flamethrower/FlamethrowerManager.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "9"
+            endingLineNumber = "9"
+            landmarkName = "FlamethrowerManager"
+            landmarkType = "3">
+            <Locations>
+               <Location
+                  uuid = "9B434A4F-F686-477B-8E67-96CA05F51237 - 20eb3877bba8ad0b"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "property wrapper backing initializer of Scorpio_s_Flamethrower.FlamethrowerManager.batteryProtectionEnabled : Swift.Bool"
+                  moduleName = "Scorpio&apos;s Flamethrower.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/imchale/ScorpiosNetTester/Scorpio&apos;s%20Flamethrower/FlamethrowerManager.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "0"
+                  endingLineNumber = "0">
+               </Location>
+               <Location
+                  uuid = "9B434A4F-F686-477B-8E67-96CA05F51237 - bf7d0efd1ebfeac7"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Scorpio_s_Flamethrower.FlamethrowerManager.batteryProtectionEnabled.getter : Swift.Bool"
+                  moduleName = "Scorpio&apos;s Flamethrower.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/imchale/ScorpiosNetTester/Scorpio&apos;s%20Flamethrower/FlamethrowerManager.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "0"
+                  endingLineNumber = "0">
+               </Location>
+               <Location
+                  uuid = "9B434A4F-F686-477B-8E67-96CA05F51237 - 6365789cd38ab2d3"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Scorpio_s_Flamethrower.FlamethrowerManager.batteryProtectionEnabled.setter : Swift.Bool"
+                  moduleName = "Scorpio&apos;s Flamethrower.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/imchale/ScorpiosNetTester/Scorpio&apos;s%20Flamethrower/FlamethrowerManager.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "0"
+                  endingLineNumber = "0">
+               </Location>
+               <Location
+                  uuid = "9B434A4F-F686-477B-8E67-96CA05F51237 - 733de7bfbddfb0c0"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Scorpio_s_Flamethrower.FlamethrowerManager.batteryProtectionEnabled.modify : Swift.Bool"
+                  moduleName = "Scorpio&apos;s Flamethrower.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/imchale/ScorpiosNetTester/Scorpio&apos;s%20Flamethrower/FlamethrowerManager.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "0"
+                  endingLineNumber = "0">
+               </Location>
+               <Location
+                  uuid = "9B434A4F-F686-477B-8E67-96CA05F51237 - 8130a70a04f9a274"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Scorpio_s_Flamethrower.FlamethrowerManager.$batteryProtectionEnabled.getter : Combine.Published&lt;Swift.Bool&gt;.Publisher"
+                  moduleName = "Scorpio&apos;s Flamethrower.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/imchale/ScorpiosNetTester/Scorpio&apos;s%20Flamethrower/FlamethrowerManager.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "0"
+                  endingLineNumber = "0">
+               </Location>
+               <Location
+                  uuid = "9B434A4F-F686-477B-8E67-96CA05F51237 - 8072baaa0bb6fdde"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Scorpio_s_Flamethrower.FlamethrowerManager.$batteryProtectionEnabled.setter : Combine.Published&lt;Swift.Bool&gt;.Publisher"
+                  moduleName = "Scorpio&apos;s Flamethrower.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/imchale/ScorpiosNetTester/%3Cstdin%3E"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "0"
+                  endingLineNumber = "0">
+               </Location>
+               <Location
+                  uuid = "9B434A4F-F686-477B-8E67-96CA05F51237 - 68bafa5ecb097ab4"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Scorpio_s_Flamethrower.FlamethrowerManager.$batteryProtectionEnabled.modify : Combine.Published&lt;Swift.Bool&gt;.Publisher"
+                  moduleName = "Scorpio&apos;s Flamethrower.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/imchale/ScorpiosNetTester/Scorpio&apos;s%20Flamethrower/FlamethrowerManager.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "10"
+                  endingLineNumber = "10">
+               </Location>
+               <Location
+                  uuid = "9B434A4F-F686-477B-8E67-96CA05F51237 - f78b1a043c9beaf4"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Scorpio_s_Flamethrower.FlamethrowerManager._batteryProtectionEnabled.getter : Combine.Published&lt;Swift.Bool&gt;"
+                  moduleName = "Scorpio&apos;s Flamethrower.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/imchale/ScorpiosNetTester/Scorpio&apos;s%20Flamethrower/FlamethrowerManager.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "0"
+                  endingLineNumber = "0">
+               </Location>
+               <Location
+                  uuid = "9B434A4F-F686-477B-8E67-96CA05F51237 - f78b1a043c9be92e"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Scorpio_s_Flamethrower.FlamethrowerManager._batteryProtectionEnabled.setter : Combine.Published&lt;Swift.Bool&gt;"
+                  moduleName = "Scorpio&apos;s Flamethrower.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/imchale/ScorpiosNetTester/Scorpio&apos;s%20Flamethrower/FlamethrowerManager.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "10"
+                  endingLineNumber = "10">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "D3397F9B-F516-4EE2-A239-5E6DCF7F1EC4"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "Scorpio&apos;s Flamethrower/ContentView.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "112"
+            endingLineNumber = "112"
+            landmarkName = "body"
+            landmarkType = "24">
+         </BreakpointContent>
+      </BreakpointProxy>
+   </Breakpoints>
+</Bucket>

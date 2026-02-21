@@ -21,6 +21,11 @@ struct ContentView: View {
     
     let durations = [1, 2, 5, 10, 15, 30, 45, 60]
     
+    
+ 
+    
+    
+    
     var body: some View {
         NavigationView {
             Form {
@@ -150,11 +155,51 @@ struct ContentView: View {
                     }
                 }
                 .listRowBackground(Color.clear) // Keeps the background clean
-            }
-            .navigationTitle("Scorpio's Speed Test")
-        }
-    }
-}
+                
+            
+                
+                
+                
+                // .navigationTitle("Scorpio's Speed Test")
+                
+                
+                
+                            .navigationBarTitleDisplayMode(.inline)
+                            // THE TOOLBAR BLOCK - Attached to the Form
+                            .toolbar {
+                                // Main Header Labels
+                                ToolbarItem(placement: .principal) {
+                                    VStack(spacing: 0) {
+                                        Text("Scorpio's Net Test")
+                                            .font(.system(size: 16, weight: .bold, design: .monospaced))
+                                        Text("By GLOBEX Industries")
+                                            .font(.system(size: 8))
+                                            .foregroundColor(.orange)
+                                    }
+                                }
+                
+                
+            }  
+            
+         
+            
+        
+        
+        
+        
+        
+        
+        
+        
+        
+                        
+                        // The Gear Icon for Settings
+                        ToolbarItem(placement: .navigationBarTrailing)
+                            NavigationLink(destination: SettingsView())
+                                Image(systemName: "gearshape.fill")
+                                    .foregroundColor(.orange)
+                            
+                        
 
 
 
